@@ -1,0 +1,112 @@
+---
+import type { Lang } from '../i18n';
+import { getT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getT(lang);
+const contactPath = lang === 'pt' ? '/contacto' : '/en/contact';
+---
+
+<header class="page-header">
+  <div class="section-tag">{t.partnership.eyebrow}</div>
+  <h1>{t.partnership.headline_start} <span class="italic">{t.partnership.headline_accent}</span>.</h1>
+  <p class="page-intro">{t.partnership.intro}</p>
+</header>
+
+<section class="plans-grid">
+  <div class="plan-card">
+    <div class="plan-name">{t.partnership.plan2_name}</div>
+    <div class="plan-price">{t.partnership.plan2_price}</div>
+    <div class="plan-price-note">{t.partnership.plan2_price_note}</div>
+    <p class="plan-desc">{t.partnership.plan2_desc}</p>
+    <ul class="plan-features">
+      <li>{t.partnership.plan2_f1}</li>
+      <li>{t.partnership.plan2_f2}</li>
+      <li>{t.partnership.plan2_f3}</li>
+      <li>{t.partnership.plan2_f4}</li>
+      <li>{t.partnership.plan2_f5}</li>
+    </ul>
+    <a href={contactPath} class="plan-cta">{t.partnership.cta}</a>
+  </div>
+
+  <div class="plan-card featured">
+    <div class="plan-tag">{t.partnership.plan1_tag}</div>
+    <div class="plan-name">{t.partnership.plan1_name}</div>
+    <div class="plan-price">{t.partnership.plan1_price}</div>
+    <div class="plan-price-note">{t.partnership.plan1_price_note}</div>
+    <p class="plan-desc">{t.partnership.plan1_desc}</p>
+    <ul class="plan-features">
+      <li>{t.partnership.plan1_f1}</li>
+      <li>{t.partnership.plan1_f2}</li>
+      <li>{t.partnership.plan1_f3}</li>
+      <li>{t.partnership.plan1_f4}</li>
+      <li>{t.partnership.plan1_f5}</li>
+    </ul>
+    <a href={contactPath} class="plan-cta">{t.partnership.cta}</a>
+  </div>
+
+  <div class="plan-card">
+    <div class="plan-name">{t.partnership.plan3_name}</div>
+    <div class="plan-price">{t.partnership.plan3_price}</div>
+    <div class="plan-price-note">{t.partnership.plan3_price_note}</div>
+    <p class="plan-desc">{t.partnership.plan3_desc}</p>
+    <ul class="plan-features">
+      <li>{t.partnership.plan3_f1}</li>
+      <li>{t.partnership.plan3_f2}</li>
+      <li>{t.partnership.plan3_f3}</li>
+      <li>{t.partnership.plan3_f4}</li>
+      <li>{t.partnership.plan3_f5}</li>
+    </ul>
+    <a href={contactPath} class="plan-cta">{t.partnership.cta}</a>
+  </div>
+</section>
+
+<section class="compare-section">
+  <h3>{t.partnership.compare_title}</h3>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>{t.partnership.plan2_name}</th>
+        <th>{t.partnership.plan1_name}</th>
+        <th>{t.partnership.plan3_name}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{t.partnership.compare_feat_install}</td>
+        <td>{t.partnership.compare_rent_install}</td>
+        <td>{t.partnership.compare_dp_install}</td>
+        <td>{t.partnership.compare_buy_install}</td>
+      </tr>
+      <tr>
+        <td>{t.partnership.compare_feat_maint}</td>
+        <td>{t.partnership.compare_rent_maint}</td>
+        <td>{t.partnership.compare_dp_maint}</td>
+        <td>{t.partnership.compare_buy_maint}</td>
+      </tr>
+      <tr>
+        <td>{t.partnership.compare_feat_revenue}</td>
+        <td>{t.partnership.compare_rent_revenue}</td>
+        <td>{t.partnership.compare_dp_revenue}</td>
+        <td>{t.partnership.compare_buy_revenue}</td>
+      </tr>
+      <tr>
+        <td>{t.partnership.compare_feat_commit}</td>
+        <td>{t.partnership.compare_rent_commit}</td>
+        <td>{t.partnership.compare_dp_commit}</td>
+        <td>{t.partnership.compare_buy_commit}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="bottom-cta">
+  <h2>{t.contact.title_start} <span class="italic">{t.contact.title_accent}</span>.</h2>
+  <p>{t.contact.body}</p>
+  <a href={contactPath} class="btn-primary">{t.partnership.cta} <span class="arrow">→</span></a>
+</section>

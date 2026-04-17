@@ -1,0 +1,96 @@
+---
+import type { Lang } from '../i18n';
+import { getT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getT(lang);
+---
+
+<header class="page-header">
+  <div class="section-tag">{t.contact_page.eyebrow}</div>
+  <h1>{t.contact_page.headline_start} <span class="italic">{t.contact_page.headline_accent}</span></h1>
+  <p class="page-intro">{t.contact_page.intro}</p>
+</header>
+
+<section class="contact-page-grid">
+  <aside class="contact-info">
+    <div class="contact-info-item">
+      <div class="contact-info-label">{t.contact_page.info_email_label}</div>
+      <div class="contact-info-value"><a href={`mailto:${t.contact_page.info_email}`}>{t.contact_page.info_email}</a></div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-label">{t.contact_page.info_phone_label}</div>
+      <div class="contact-info-value">{t.contact_page.info_phone}</div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-label">{t.contact_page.info_address_label}</div>
+      <div class="contact-info-value" style="font-size: 0.95rem; font-weight: 400; line-height: 1.5;">{t.contact_page.info_address}</div>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-label">{t.contact_page.info_hours_label}</div>
+      <div class="contact-info-value" style="font-size: 0.95rem; font-weight: 400;">{t.contact_page.info_hours}</div>
+    </div>
+  </aside>
+
+  <div class="contact-form-wrap">
+    <form class="contact-form" id="contact-form" data-lang={lang}>
+      <div class="form-row">
+        <input type="text" name="name" placeholder={t.contact.form_name} required />
+        <input type="text" name="gym" placeholder={t.contact.form_gym} required />
+      </div>
+      <div class="form-row">
+        <input type="email" name="email" placeholder={t.contact.form_email} required />
+        <input type="tel" name="phone" placeholder={t.contact.form_phone} />
+      </div>
+      <textarea name="message" placeholder={t.contact.form_message} style="min-height: 160px;"></textarea>
+      <button type="submit" id="submit-btn">
+        <span id="submit-text">{t.contact.form_submit} →</span>
+      </button>
+      <div class="form-message" id="form-message" data-success={t.contact.form_success} data-error={t.contact.form_error}></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const submitText = document.getElementById('submit-text') as HTMLSpanElement;
+  const msg = document.getElementById('form-message') as HTMLDivElement;
+
+  const WEBHOOK_URL = 'https://YOUR-N8N-INSTANCE/webhook/proteinomat-contact';
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    const lang = form.dataset.lang;
+
+    btn.disabled = true;
+    const originalText = submitText.textContent;
+    submitText.textContent = '...';
+    msg.className = 'form-message';
+    msg.textContent = '';
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, lang, source: 'proteinomat.pt/contact', timestamp: new Date().toISOString() }),
+      });
+      if (!res.ok) throw new Error('Network error');
+      msg.className = 'form-message success';
+      msg.textContent = msg.dataset.success || '';
+      form.reset();
+    } catch (err) {
+      msg.className = 'form-message error';
+      msg.textContent = msg.dataset.error || '';
+    } finally {
+      btn.disabled = false;
+      submitText.textContent = originalText;
+    }
+  });
+</script>

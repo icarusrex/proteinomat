@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HowItWorksPage from '../components/HowItWorksPage.astro';
+import { getT } from '../i18n';
+const t = getT('pt');
+---
+
+<BaseLayout lang="pt" title={`${t.how_page.page_title} · Proteinomat`} description={t.how_page.page_desc}>
+  <HowItWorksPage lang="pt" />
+</BaseLayout>

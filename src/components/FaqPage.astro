@@ -1,0 +1,56 @@
+---
+import type { Lang } from '../i18n';
+import { getT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getT(lang);
+const contactPath = lang === 'pt' ? '/contacto' : '/en/contact';
+
+const faqs = [
+  { q: t.faq.q1, a: t.faq.a1 },
+  { q: t.faq.q2, a: t.faq.a2 },
+  { q: t.faq.q3, a: t.faq.a3 },
+  { q: t.faq.q4, a: t.faq.a4 },
+  { q: t.faq.q5, a: t.faq.a5 },
+  { q: t.faq.q6, a: t.faq.a6 },
+  { q: t.faq.q7, a: t.faq.a7 },
+  { q: t.faq.q8, a: t.faq.a8 },
+];
+---
+
+<header class="page-header">
+  <div class="section-tag">{t.faq.eyebrow}</div>
+  <h1>{t.faq.headline_start} <span class="italic">{t.faq.headline_accent}</span>.</h1>
+</header>
+
+<section class="faq-list">
+  {faqs.map(({ q, a }) => (
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>{q}</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-answer">
+        <p>{a}</p>
+      </div>
+    </div>
+  ))}
+</section>
+
+<section class="bottom-cta">
+  <h2>{t.contact.title_start} <span class="italic">{t.contact.title_accent}</span>.</h2>
+  <p>{t.contact.body}</p>
+  <a href={contactPath} class="btn-primary">{t.partnership.cta} <span class="arrow">→</span></a>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+</script>

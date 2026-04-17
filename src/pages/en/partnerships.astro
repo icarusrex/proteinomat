@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PartnershipPage from '../../components/PartnershipPage.astro';
+import { getT } from '../../i18n';
+const t = getT('en');
+---
+
+<BaseLayout lang="en" title={`${t.partnership.page_title} · Proteinomat`} description={t.partnership.page_desc}>
+  <PartnershipPage lang="en" />
+</BaseLayout>

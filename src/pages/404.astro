@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout lang="pt" title="404 · Proteinomat" description="Página não encontrada">
+  <section style="max-width: 800px; margin: 0 auto; padding: 8rem 2rem; text-align: center;">
+    <div class="section-tag">404</div>
+    <h1 style="font-size: clamp(3rem, 6vw, 5rem); line-height: 1.05; margin-bottom: 1.5rem;">
+      Página <span class="italic" style="font-style: italic; color: var(--caramel);">não encontrada</span>.
+    </h1>
+    <p style="color: var(--brown); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2.5rem;">
+      Parece que esta página não existe — ou foi movida. / It seems this page doesn't exist — or has moved.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="/" class="btn-primary">Voltar ao início <span class="arrow">→</span></a>
+      <a href="/en/" class="btn-secondary">Back to home</a>
+    </div>
+  </section>
+</BaseLayout>

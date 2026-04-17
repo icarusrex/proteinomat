@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../i18n';
+import { getT, getOtherLang, getPathForLang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const t = getT(lang);
+const otherLang = getOtherLang(lang);
+const currentPath = Astro.url.pathname;
+const otherLangPath = getPathForLang(currentPath, otherLang);
+const homePath = lang === 'pt' ? '/' : '/en/';
+---
+
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="alternate" hreflang="pt" href={`https://proteinomat.pt${getPathForLang(currentPath, 'pt')}`} />
+  <link rel="alternate" hreflang="en" href={`https://proteinomat.pt${getPathForLang(currentPath, 'en')}`} />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href={homePath} class="logo">Proteino<span>mat</span></a>
+      <ul class="nav-links">
+        <li><a href={homePath}>{t.nav.home}</a></li>
+        <li><a href={lang === 'pt' ? '/parcerias' : '/en/partnerships'}>{t.nav.placements}</a></li>
+        <li><a href={lang === 'pt' ? '/como-funciona' : '/en/how-it-works'}>{t.nav.how}</a></li>
+        <li><a href={lang === 'pt' ? '/contacto' : '/en/contact'}>{t.nav.contact}</a></li>
+        <li>
+          <div class="lang-toggle">
+            <a href={getPathForLang(currentPath, 'pt')} class={lang === 'pt' ? 'active' : ''}>PT</a>
+            <span>/</span>
+            <a href={getPathForLang(currentPath, 'en')} class={lang === 'en' ? 'active' : ''}>EN</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href={homePath} class="logo">Proteino<span style="color: var(--caramel);">mat</span></a>
+        <p>{t.footer.tagline}</p>
+      </div>
+      <div class="footer-col">
+        <h4>{t.footer.col_nav}</h4>
+        <ul>
+          <li><a href={homePath}>{t.nav.home}</a></li>
+          <li><a href={lang === 'pt' ? '/parcerias' : '/en/partnerships'}>{t.nav.placements}</a></li>
+          <li><a href={lang === 'pt' ? '/como-funciona' : '/en/how-it-works'}>{t.nav.how}</a></li>
+          <li><a href={lang === 'pt' ? '/contacto' : '/en/contact'}>{t.nav.contact}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{t.footer.col_legal}</h4>
+        <ul>
+          <li><a href={lang === 'pt' ? '/faq' : '/en/faq'}>{t.footer.legal_faq}</a></li>
+          <li><a href="#">{t.footer.legal_privacy}</a></li>
+          <li><a href="#">{t.footer.legal_terms}</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>{t.footer.col_contact}</h4>
+        <ul>
+          <li style="font-size: 0.85rem;">Batista &amp; Lazarchick Lda.</li>
+          <li style="font-size: 0.85rem;">R. Miguel Bombarda 34</li>
+          <li style="font-size: 0.85rem;">3100-440 Pombal, Portugal</li>
+          <li><a href="mailto:aron@proteinomat.com">aron@proteinomat.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>{t.footer.rights}</div>
+      <div>NIF: 519003829</div>
+    </div>
+  </footer>
+</body>
+</html>

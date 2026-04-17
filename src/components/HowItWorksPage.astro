@@ -1,0 +1,93 @@
+---
+import type { Lang } from '../i18n';
+import { getT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getT(lang);
+const contactPath = lang === 'pt' ? '/contacto' : '/en/contact';
+---
+
+<header class="page-header">
+  <div class="section-tag">{t.how_page.eyebrow}</div>
+  <h1>{t.how_page.headline_start} <span class="italic">{t.how_page.headline_accent}</span>.</h1>
+  <p class="page-intro">{t.how_page.intro}</p>
+</header>
+
+<section class="features-grid">
+  <div class="feature-card">
+    <div class="feature-card-mark">01</div>
+    <h3>{t.how_page.feat1_title}</h3>
+    <p>{t.how_page.feat1_body}</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-mark">02</div>
+    <h3>{t.how_page.feat2_title}</h3>
+    <p>{t.how_page.feat2_body}</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-mark">03</div>
+    <h3>{t.how_page.feat3_title}</h3>
+    <p>{t.how_page.feat3_body}</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-mark">04</div>
+    <h3>{t.how_page.feat4_title}</h3>
+    <p>{t.how_page.feat4_body}</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-mark">05</div>
+    <h3>{t.how_page.feat5_title}</h3>
+    <p>{t.how_page.feat5_body}</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-card-mark">06</div>
+    <h3>{t.how_page.feat6_title}</h3>
+    <p>{t.how_page.feat6_body}</p>
+  </div>
+</section>
+
+<section class="specs-section">
+  <div class="specs-inner">
+    <div>
+      <div class="section-tag">{t.how_page.spec_tag}</div>
+      <h2>{t.how_page.spec_title}</h2>
+      <p class="specs-desc">{t.how_page.spec_desc}</p>
+    </div>
+    <div class="specs-list">
+      <div class="spec-item">
+        <div class="spec-item-label">{t.how_page.spec_power}</div>
+        <div class="spec-item-value">{t.how_page.spec_power_val}</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">{t.how_page.spec_capacity}</div>
+        <div class="spec-item-value">{t.how_page.spec_capacity_val}</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">{t.how_page.spec_flavors}</div>
+        <div class="spec-item-value">{t.how_page.spec_flavors_val}</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">{t.how_page.spec_payment}</div>
+        <div class="spec-item-value">{t.how_page.spec_payment_val}</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">{t.how_page.spec_connection}</div>
+        <div class="spec-item-value">{t.how_page.spec_connection_val}</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-item-label">{t.how_page.spec_size}</div>
+        <div class="spec-item-value">{t.how_page.spec_size_val}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bottom-cta">
+  <h2>{t.contact.title_start} <span class="italic">{t.contact.title_accent}</span>.</h2>
+  <p>{t.contact.body}</p>
+  <a href={contactPath} class="btn-primary">{t.partnership.cta} <span class="arrow">→</span></a>
+</section>
